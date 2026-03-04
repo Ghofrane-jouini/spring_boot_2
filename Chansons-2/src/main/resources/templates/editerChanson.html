@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Éditer Chanson</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+</head>
+<body>
+<div class="container mt-3">
+    <h2>Modifier une Chanson</h2>
+    <form th:action="@{/updateChanson}" th:object="${chanson}" method="post">
+        <input type="hidden" th:field="*{idChanson}"/>
+        <div class="form-group">
+            <label>Titre</label>
+            <input type="text" th:field="*{titre}" class="form-control" required/>
+        </div>
+        <div class="form-group">
+            <label>Artiste</label>
+            <input type="text" th:field="*{artiste}" class="form-control" required/>
+        </div>
+        <div class="form-group">
+            <label>Durée (min)</label>
+            <input type="number" step="0.01" th:field="*{duree}" class="form-control" required/>
+        </div>
+        <div class="form-group">
+            <label>Date de Sortie</label>
+            <input type="date" name="date"
+                   th:value="${#dates.format(chanson.dateSortie,'yyyy-MM-dd')}"
+                   class="form-control" required/>
+        </div>
+        <div class="form-group">
+            <label>Genre</label>
+            <select th:field="*{genre.idGenre}" class="form-control">
+                <option th:each="g : ${genres}" th:value="${g.idGenre}" th:text="${g.nomGenre}"
+                        th:selected="${g.idGenre == chanson.genre.idGenre}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success mt-2">Mettre à jour</button>
+    </form>
+    <a th:href="@{/ListeChansons}" class="btn btn-secondary mt-2">Retour</a>
+</div>
+</body>
+</html>
